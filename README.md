@@ -61,7 +61,9 @@ Edits show on the storefront within seconds (the backend calls `/api/revalidate`
 
 - **Storefront** — Vercel, one project per brand. Root Directory `storefront`. Env: `BRAND`, `NEXT_PUBLIC_BRAND`,
   `MEDUSA_BACKEND_URL`, `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`, `REVALIDATE_SECRET`. Production branch: `main`.
-- **Backend** — a long-running Node server with Postgres + Redis + file storage (not Vercel). See the hosting decision.
+- **Backend** — own VPS (Ubuntu), `deploy/vps/setup.sh` once, then `medusa-deploy` after each push.
+  Medusa runs as user `medusa` with its own Node 22 on 127.0.0.1:9000 behind Nginx; Postgres + Redis on localhost;
+  photos in `/srv/medusa/uploads` (served by Nginx at `/static`); daily backups in `/var/backups/medusa`.
 
 ## Add a brand
 
