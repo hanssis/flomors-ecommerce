@@ -103,7 +103,7 @@ export async function ensureStoreAndRegion(container: MedusaContainer, storeName
     fields: ["id", "name", "currency_code"],
     filters: { currency_code: CURRENCY },
   })
-  let region = regions[0]
+  let region: { id: string } | undefined = regions[0]
   if (!region) {
     const { result } = await createRegionsWorkflow(container).run({
       input: {
@@ -130,7 +130,7 @@ export async function ensureStoreAndRegion(container: MedusaContainer, storeName
       })
     }
   }
-  return region as { id: string }
+  return region!
 }
 
 /* ------------------------------------------------------------------ brand */
@@ -152,7 +152,7 @@ export async function seedBrand(container: MedusaContainer, brand: BrandSeed) {
     fields: ["id", "name"],
     filters: { name: brand.salesChannel },
   })
-  let channel = channels[0]
+  let channel: { id: string } | undefined = channels[0]
   if (!channel) {
     const { result } = await createSalesChannelsWorkflow(container).run({
       input: { salesChannelsData: [{ name: brand.salesChannel, description: `${brand.name} storefront` }] },
@@ -173,7 +173,7 @@ export async function seedBrand(container: MedusaContainer, brand: BrandSeed) {
     fields: ["id", "title", "token"],
     filters: { title: brand.publishableKeyTitle, type: "publishable" },
   })
-  let key = keys[0]
+  let key: { id: string; token?: string } | undefined = keys[0]
   if (!key) {
     const { result } = await createApiKeysWorkflow(container).run({
       input: { api_keys: [{ title: brand.publishableKeyTitle, type: "publishable", created_by: "" }] },
@@ -189,7 +189,7 @@ export async function seedBrand(container: MedusaContainer, brand: BrandSeed) {
     fields: ["id", "name"],
     filters: { name: brand.stockLocation.name },
   })
-  let location = locations[0]
+  let location: { id: string } | undefined = locations[0]
   if (!location) {
     const { result } = await createStockLocationsWorkflow(container).run({
       input: { locations: [{ name: brand.stockLocation.name, address: { city: brand.stockLocation.city, country_code: "ID", address_1: "" } }] },
