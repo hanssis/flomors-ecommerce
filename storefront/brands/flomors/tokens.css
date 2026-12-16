@@ -1,0 +1,122 @@
+/* ==========================================================
+   FLOMORS — Design Language System tokens (v0.1)
+   Single source of truth. Swap values here to rebrand.
+   Maps 1:1 to Shopify theme settings later (settings_schema).
+   ========================================================== */
+:root{
+  color-scheme: light;
+
+  /* ---------- Color: base ---------- */
+  --c-paper:        #F4F2EC;   /* page background, warm off-white */
+  --c-paper-2:      #ECE9E1;   /* image wells, subtle fills */
+  --c-surface:      #FFFFFF;   /* drawers, modals, inputs */
+  --c-ink:          #2E2C29;   /* body text */
+  --c-ink-strong:   #141412;   /* headings */
+  --c-muted:        #77726A;   /* meta, captions */
+  --c-line:         #DCD7CC;   /* dividers, borders */
+
+  /* ---------- Color: brand ---------- */
+  --c-accent:       #8C6046;   /* primary action */
+  --c-accent-ink:   #FFFFFF;
+  --c-accent-soft:  #D4C7A8;   /* add-to-cart (soft) */
+  --c-accent-soft-ink:#54463A;
+  --c-dark:         #1E1D1B;   /* buy-now, footer accents */
+  --c-dark-ink:     #FFFFFF;
+  --c-sale:         #9A3B2E;
+  --c-overlay:      rgba(20,20,18,.42);
+  --c-on-image:     #FFFFFF;
+
+  /* ---------- Typography ---------- */
+  --f-sans:  'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Lora', Georgia, serif;
+
+  --t-2xs: 11px;
+  --t-xs:  12px;
+  --t-sm:  13px;
+  --t-base:15px;
+  --t-md:  17px;
+  --t-lg:  20px;
+  --t-xl:  24px;
+  --t-2xl: 28px;
+  --t-3xl: clamp(34px, 4.2vw, 56px);
+
+  --lh-tight: 1.15;
+  --lh-snug:  1.35;
+  --lh-base:  1.6;
+
+  --w-reg: 400;
+  --w-med: 500;
+  --w-semi:600;
+
+  --tr-caps: .08em;   /* buttons */
+  --tr-nav:  .05em;   /* navigation */
+
+  /* ---------- Space (4px base) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --gutter: clamp(16px, 1.75vw, 25px);   /* page side padding, full-bleed layout */
+  --section-y: clamp(48px, 6vw, 88px);   /* vertical rhythm between sections */
+  --grid-gap: clamp(12px, 1.4vw, 20px);
+
+  /* ---------- Shape ---------- */
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-pill: 999px;
+  --btn-h: 46px;
+  --field-h: 46px;
+  --sw-size: 14px;
+
+  /* ---------- Selection (one language for every "selected" state) ----------
+     A short hairline that draws in from the centre under the chosen item.
+     No boxes, no black frames. Navigation thumbnails also dim when inactive. */
+  --sel-color: var(--c-ink-strong);
+  --sel-line:  1px;     /* marker thickness */
+  --sel-w:     16px;    /* marker length (capped at item width) */
+  --sel-gap:   6px;     /* space between item and marker */
+  --sel-dim:   .45;     /* opacity of inactive gallery thumbnails only */
+  --sel-dur:   350ms;
+
+  /* ---------- Elevation ---------- */
+  --sh-1: 0 1px 2px rgba(20,20,18,.06);
+  --sh-2: 0 8px 30px rgba(20,20,18,.10);
+  --sh-3: 0 20px 60px rgba(20,20,18,.18);
+
+  /* ---------- Motion ---------- */
+  --e-out:  cubic-bezier(.19, 1, .22, 1);   /* expo-out: reveals, drawers */
+  --e-std:  cubic-bezier(.4, 0, .2, 1);     /* UI state changes */
+  --d-fast: 200ms;
+  --d-base: 450ms;
+  --d-slow: 800ms;
+  --d-xslow:1200ms;
+  --stagger: 60ms;
+
+  /* ---------- Media: aspect ratios (one per image slot family) ----------
+     Full spec per slot, export sizes and photo guideline: DLS > Foto,
+     data in js/image-specs.js. */
+  --ar-product:  3 / 4;     /* product master: card, PDP, cart, search */
+  --ar-pdp-m:    4 / 5;     /* PDP gallery on mobile (crop of 3:4) */
+  --ar-thumb:    1 / 1;     /* gallery dock thumbnail (centre crop) */
+  --ar-hero:     16 / 9;    /* hero desktop master (shown full-viewport) */
+  --ar-hero-m:   9 / 16;    /* hero mobile master */
+  --ar-promo:    16 / 10;   /* image-with-text, menu feature */
+  --ar-tile:     5 / 4;     /* homepage gallery tiles */
+  --ar-campaign: 3 / 4;     /* collection-tab portrait */
+  --ar-band:     16 / 7;    /* story slider desktop */
+  --ar-band-m:   4 / 5;     /* story slider mobile */
+  --ar-journal:  4 / 3;     /* journal cards */
+  --ar-inspo:    21 / 8;    /* PDP inspiration band */
+  --ar-popup:    1 / 1;     /* newsletter popup */
+  --ar-og:       1200 / 630;/* social share */
+
+  /* ---------- Layers ---------- */
+  --z-header: 50;
+  --z-float: 60;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-loader: 100;
+
+  /* ---------- Layout ---------- */
+  --topbar-h: 38px;
+  --header-h: 72px;
+  --drawer-w: min(440px, 92vw);
+}
