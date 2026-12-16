@@ -7,6 +7,14 @@ export type ProductColor = {
   images: string[];    // shot order: 01 front, 02 back, 03 fabric, 04 detail, 05 flat lay
 };
 
+export type ProductVariant = {
+  id: string;          // Medusa variant id — what the cart adds
+  color: string;
+  size: string;
+  price: number;       // IDR
+  available: boolean;  // in stock, backorder allowed, or stock not tracked
+};
+
 export type Product = {
   id: string;
   handle: string;
@@ -25,6 +33,7 @@ export type Product = {
   details?: string[];
   sizeChart?: { label: string; values: Record<string, string> }[];
   care?: string;
+  variants?: ProductVariant[]; // present when served by Medusa
 };
 
 export type Collection = {

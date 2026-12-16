@@ -49,6 +49,8 @@ ul{list-style:none;margin:0;padding:0}
 .chip{display:inline-grid;place-items:center;min-width:46px;height:40px;padding:0 12px;border:1px solid var(--c-line);border-radius:var(--r-sm);font-size:var(--t-sm);background:var(--c-surface);transition:all var(--d-fast) var(--e-std)}
 .chip:hover{border-color:var(--c-ink)}
 .chip.on{background:var(--c-ink);color:var(--c-paper);border-color:var(--c-ink)}
+.chip.out{color:var(--c-muted);background:linear-gradient(to top right,transparent calc(50% - .5px),var(--c-line) 50%,transparent calc(50% + .5px)),var(--c-surface);cursor:not-allowed}
+.chip.out:hover{border-color:var(--c-line)}
 /* Selection marker: hairline dash under the selected item (tokens --sel-*) */
 .sel-mark{position:relative}
 .sel-mark::after{content:"";position:absolute;left:0;right:0;margin:auto;bottom:calc(-1 * (var(--sel-gap) + var(--sel-line)));width:min(var(--sel-w),100%);height:var(--sel-line);background:var(--sel-color);transform:scaleX(0);opacity:1;transition:transform var(--sel-dur) var(--e-out),opacity var(--sel-dur) var(--e-std);pointer-events:none}

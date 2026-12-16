@@ -86,7 +86,10 @@ export default function PDPClient({ product: p, like, pair, collection }: { prod
             </div>
             <div>
               <div className="opt-label"><span>Size: <b>{size ?? "Select"}</b></span><button type="button" onClick={() => showTab(2, true)}>Size guide</button></div>
-              <div className="size-opts">{p.sizes.map((s) => <button key={s} type="button" className={`chip${size === s ? " on" : ""}`} onClick={() => { setSize(s); setHint(""); }}>{s}</button>)}</div>
+              <div className="size-opts">{p.sizes.map((s) => {
+                const out = !!p.variants && !p.variants.some((v) => v.color === c.name && v.size === s && v.available);
+                return <button key={s} type="button" disabled={out} aria-label={out ? `${s}, sold out` : s} className={`chip${size === s ? " on" : ""}${out ? " out" : ""}`} onClick={() => { setSize(s); setHint(""); }}>{s}</button>;
+              })}</div>
               <p className="size-hint">{hint}</p>
             </div>
             <div className="buy" ref={buyBox}>

@@ -1,42 +1,78 @@
 # Multi-brand commerce
 
-One codebase, one storefront per brand.
+One codebase, one storefront per brand, one Medusa backend for all brands.
 
 ```
 storefront/            Next.js 16 storefront (all brands)
   brands/<brand>/      brand config, homepage content, seed catalogue, tokens.css (DLS)
   brands/index.ts      brand registry (picked by NEXT_PUBLIC_BRAND)
   styles/site.css      shared components, reads tokens only
-  lib/commerce/        data adapters: seed (now) -> Medusa (next)
+  lib/commerce/        data adapters: seed (no backend) | Medusa (MEDUSA_BACKEND_URL set)
+  app/api/revalidate   called by the backend when the catalogue changes
   lib/gallery.js       product gallery + zoom viewer
-backend/               Medusa v2 (next phase)
+backend/               Medusa v2.24 — commerce engine + Admin dashboard
+  src/brands/          per-brand catalogue seed (sales channel, products, swatches)
+  src/lib/seed-brand.ts  creates a brand: sales channel, publishable key, warehouse, products
+  src/subscribers/     storefront-revalidate: refreshes storefronts on Admin edits
 ```
-
 
 ## Run locally
 
+Needs Node 22.23+, Postgres 15+, Redis.
+
 ```bash
+# backend — http://localhost:9000/app (Admin)
+cd backend
+cp .env.template .env            # fill DATABASE_URL and the secrets
+npm install
+npx medusa db:create --db flomors_medusa
+npx medusa db:migrate            # first run also seeds Flomors (IDR, Indonesia, 12 products)
+npx medusa user -e you@example.com -p <password>
+npm run dev
+
+# storefront — http://localhost:3001
 cd storefront
 npm install
-npm run dev            # http://localhost:3001, brand = flomors
-BRAND=flomors NEXT_PUBLIC_BRAND=flomors npm run build
+# .env.local: MEDUSA_BACKEND_URL=http://localhost:9000, NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_...,
+#             REVALIDATE_SECRET=<same as backend STOREFRONT_REVALIDATE_SECRET>
+npm run dev
 ```
 
-## Deploy on Vercel (one project per brand)
+The publishable key is in Admin → Settings → Publishable API Keys ("Flomors Storefront").
+Leave `MEDUSA_BACKEND_URL` empty to run the storefront on its seed catalogue.
 
-- Import this repo, set **Root Directory** = `storefront`.
-- Environment variables: `BRAND` and `NEXT_PUBLIC_BRAND` = the brand folder name (e.g. `flomors`).
-- Production branch: `main`.
+## Editing the catalogue in the Admin
+
+| Storefront                    | Medusa Admin |
+| ----------------------------- | ------------ |
+| Name, description, material   | Product → General |
+| Category / collection         | Product → Organize |
+| Colours and sizes             | Product → Options (global **Color** and **Size** options) |
+| Swatch colour + colour filter | Products → Options → Color → metadata `swatches` `{ "Black": { "hex": "#232323", "family": "Black" } }` |
+| Photos per colour             | Product → Media, then assign images to that colour's variants (variant → Media) |
+| Price / sale price            | Variant price / Price Lists (sale shows as a struck-through compare-at) |
+| Stock, sold-out sizes         | Inventory |
+| Badge, New, Best seller, details, size chart, care | Product → Metadata: `badge`, `is_new`, `best`, `details` [list], `size_chart`, `care` |
+| Collection tile colour/photo  | Collection → Metadata: `tone`, `image`, `label` |
+
+Edits show on the storefront within seconds (the backend calls `/api/revalidate`), and within 5 minutes at most.
+
+## Deploy
+
+- **Storefront** — Vercel, one project per brand. Root Directory `storefront`. Env: `BRAND`, `NEXT_PUBLIC_BRAND`,
+  `MEDUSA_BACKEND_URL`, `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`, `REVALIDATE_SECRET`. Production branch: `main`.
+- **Backend** — a long-running Node server with Postgres + Redis + file storage (not Vercel). See the hosting decision.
 
 ## Add a brand
 
-1. Copy `storefront/brands/flomors` to `storefront/brands/<new>`; edit `index.ts` and `tokens.css`.
-2. Register it in `storefront/brands/index.ts`.
-3. New Vercel project with `BRAND=<new>`.
+1. Storefront: copy `storefront/brands/flomors` to `storefront/brands/<new>`; edit `index.ts` and `tokens.css`; register in `brands/index.ts`.
+2. Backend: add `backend/src/brands/<new>.ts`, register it in `brands`, run `npm run seed:brand -- <new>`; copy the printed publishable key.
+3. New Vercel project with `BRAND=<new>` and that key; add its URL to the backend's `STOREFRONT_URL` and `STORE_CORS`.
 
 ## Roadmap
 
-1. Storefront live on Vercel (seed data)  <- now
-2. Medusa backend + admin (products, orders) on Medusa Cloud; switch adapter with `MEDUSA_BACKEND_URL`
-3. Payload CMS for homepage content and journal
-4. Xendit checkout, shipping rates, migration from 82Cart
+1. Storefront live on Vercel (seed data) — done
+2. Medusa backend + Admin (products, stock, prices) — built, waiting for hosting  <- now
+3. Cart + checkout on Medusa, Xendit payments, Biteship shipping rates
+4. Payload CMS for homepage content and journal
+5. Migration from 82Cart (products, customers, order history)
