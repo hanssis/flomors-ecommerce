@@ -40,8 +40,8 @@ const products: Product[] = [
 
 const flomors: Brand = {
   id: "flomors",
-  name: "Flomors",
-  wordmark: "FLOMORS",
+  name: "UNITY",
+  wordmark: "UNITY",
   tagline: "Fearfully & Wonderfully Made",
   description: "Women's fashion designed in Jakarta, made in small runs.",
   announcements: ["Free shipping with code FREESHIPPING", "Étoile — the new collection is here", "Earn member points on every order"],
@@ -65,7 +65,7 @@ const flomors: Brand = {
   footer: [
     { title: "Customer Care", links: ["Contact Us", "Track Your Order", "Size Guide", "FAQ"].map((l) => ({ label: l, href: "/" })) },
     { title: "Legal & Privacy", links: ["Shipping Policy", "Return & Exchange", "Privacy Policy", "Terms of Service"].map((l) => ({ label: l, href: "/" })) },
-    { title: "Flomors", links: ["About Us", "Collections", "Journal", "Stores"].map((l) => ({ label: l, href: "/" })) },
+    { title: "UNITY", links: ["About Us", "Collections", "Journal", "Stores"].map((l) => ({ label: l, href: "/" })) },
   ],
   payments: ["BCA", "Mandiri", "BNI", "QRIS", "GoPay", "OVO", "Visa", "Mastercard"],
   freeShippingFrom: 1000000,
@@ -77,7 +77,7 @@ const flomors: Brand = {
     ],
     promo: { kicker: "", title: "A Gift for the Season", body: "Complimentary gift wrapping and a handwritten card on every holiday order.", cta: "Shop Holiday Gifting", href: shop(), tone: "#B49B7C", label: "Promo · product still life" },
     tiles: [
-      { kicker: "All items 100K", title: "Feel by Flomors", cta: "Shop now", href: shop(), tone: "#8E8676", label: "Tile 1 · lifestyle" },
+      { kicker: "All items 100K", title: "Feel by UNITY", cta: "Shop now", href: shop(), tone: "#8E8676", label: "Tile 1 · lifestyle" },
       { kicker: "For every celebration", title: "Party Edit", cta: "Shop now", href: shop("?cat=Dresses"), tone: "#5C4A3F", label: "Tile 2 · lifestyle" },
     ],
     story: [
@@ -86,11 +86,11 @@ const flomors: Brand = {
     ],
     journal: [
       { date: "December 2026", title: "Dressing for the Season", excerpt: "Five ways to wear the Étoile knit from dinner to holiday brunch.", href: "/", tone: "#9C8C78", label: "Journal 1" },
-      { date: "November 2026", title: "Inside the Atelier", excerpt: "A morning with the team that pattern-cuts every Flomors piece.", href: "/", tone: "#6E6255", label: "Journal 2" },
+      { date: "November 2026", title: "Inside the Atelier", excerpt: "A morning with the team that pattern-cuts every UNITY piece.", href: "/", tone: "#6E6255", label: "Journal 2" },
       { date: "October 2026", title: "The Satin Edit", excerpt: "How we chose the fabric for the Fea top, and how to care for it.", href: "/", tone: "#C7AFA9", label: "Journal 3" },
     ],
   },
-  popup: { kicker: "Join the Flomors list", title: "10% off your first order", body: "New collections, restocks and private sales, first.", tone: "#7C6A55" },
+  popup: { kicker: "Join the UNITY list", title: "10% off your first order", body: "New collections, restocks and private sales, first.", tone: "#7C6A55" },
   seed: {
     products,
     collections: [
