@@ -26,7 +26,7 @@ as_medusa() { sudo -u medusa -H env PATH="$NODE_DIR/bin:/usr/bin:/bin" NPM_CONFI
 echo "==> Fetching $BRANCH"
 if [ -d "$APP/.git" ]; then
   as_medusa git -C "$APP" fetch --depth 1 origin "$BRANCH"
-  as_medusa git -C "$APP" reset --hard "origin/$BRANCH"
+  as_medusa git -C "$APP" reset --hard FETCH_HEAD
 else
   as_medusa git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$APP"
 fi
