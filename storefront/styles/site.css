@@ -79,8 +79,10 @@ ul{list-style:none;margin:0;padding:0}
 /* ---------- Loader ---------- */
 .loader{position:fixed;inset:0;z-index:var(--z-loader);background:var(--c-paper);display:grid;place-items:center;transition:opacity var(--d-slow) var(--e-out),visibility var(--d-slow)}
 .loader.done{opacity:0;visibility:hidden}
-.loader-mark{display:flex;gap:.12em;font-size:clamp(28px,4vw,44px);font-weight:var(--w-med);letter-spacing:.18em;color:var(--c-ink-strong);overflow:hidden}
+.loader-mark{display:flex;justify-content:center;gap:.12em;font-size:clamp(28px,4vw,44px);font-weight:var(--w-med);letter-spacing:.18em;color:var(--c-ink-strong);overflow:hidden}
 .loader-mark span{display:inline-block;transform:translateY(110%);animation:rise var(--d-slow) var(--e-out) forwards;animation-delay:calc(var(--i) * var(--stagger))}
+/* letter-spacing also adds space after the last letter; cancel it so the word sits on the true centre */
+.loader-mark span:last-child{margin-right:-.18em}
 .loader-bar{width:140px;height:1px;background:var(--c-line);margin:18px auto 0;overflow:hidden}
 .loader-bar i{display:block;height:100%;width:100%;background:var(--c-ink);transform-origin:left;transform:scaleX(0);animation:grow 1.1s var(--e-out) .2s forwards}
 @keyframes rise{to{transform:none}}
@@ -101,7 +103,7 @@ ul{list-style:none;margin:0;padding:0}
 .loc{display:flex;justify-content:flex-end;gap:var(--s-4)}
 .header{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);position:relative}
 .header-l{display:flex;align-items:center;gap:var(--s-2)}
-.logo{font-size:22px;font-weight:var(--w-semi);letter-spacing:.2em;color:inherit}
+.logo{font-size:22px;font-weight:var(--w-semi);letter-spacing:.2em;margin-right:-.2em;color:inherit}
 .header-r{display:flex;align-items:center;gap:2px}
 .burger{display:none}
 .vnav{position:absolute;top:calc(var(--header-h) - 6px);left:var(--gutter);display:flex;flex-direction:column;gap:6px;transition:opacity var(--d-base) var(--e-out),transform var(--d-base) var(--e-out)}
