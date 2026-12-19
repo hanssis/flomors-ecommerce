@@ -10,6 +10,9 @@ storefront/            Next.js 16 storefront (all brands)
   lib/commerce/        data adapters: seed (no backend) | Medusa (MEDUSA_BACKEND_URL set)
   app/api/revalidate   called by the backend when the catalogue changes
   lib/gallery.js       product gallery + zoom viewer
+cms/                   Payload 3 CMS — site content per brand (logo, menu, homepage, popup)
+  src/collections/     Sites (one per storefront), Site settings, Homepage, Media, Users
+  src/seed/            starting content per site (copy + photo URLs)
 backend/               Medusa v2.24 — commerce engine + Admin dashboard
   src/brands/          per-brand catalogue seed (sales channel, products, swatches)
   src/lib/seed-brand.ts  creates a brand: sales channel, publishable key, warehouse, products
@@ -57,10 +60,19 @@ Leave `MEDUSA_BACKEND_URL` empty to run the storefront on its seed catalogue.
 
 Edits show on the storefront within seconds (the backend calls `/api/revalidate`), and within 5 minutes at most.
 
+## Content (Payload CMS)
+
+The storefront reads brand identity, header, footer, homepage and popup from the CMS when `CMS_URL` is set
+(anything left empty falls back to `storefront/brands/<id>`). Saving in the CMS refreshes the storefront within seconds.
+
+Products, prices, stock and product photos stay in Medusa. Demo catalogue: `backend/src/brands/demo-catalog.json`,
+imported with `REPLACE=1 npx medusa exec ./src/scripts/import-demo-catalog.js` (run on the server; it downloads the photos).
+
 ## Deploy
 
 - **Storefront** — Vercel, one project per brand. Root Directory `storefront`. Env: `BRAND`, `NEXT_PUBLIC_BRAND`,
   `MEDUSA_BACKEND_URL`, `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`, `REVALIDATE_SECRET`. Production branch: `main`.
+- **CMS** — same VPS, `deploy/vps/cms-setup.sh` once, then `cms-deploy` after each push. https://cms.hmdigital.us/admin
 - **Backend** — own VPS (Ubuntu), `deploy/vps/setup.sh` once, then `medusa-deploy` after each push.
   Medusa runs as user `medusa` with its own Node 22 on 127.0.0.1:9000 behind Nginx; Postgres + Redis on localhost;
   photos in `/srv/medusa/uploads` (served by Nginx at `/static`); daily backups in `/var/backups/medusa`.
@@ -75,6 +87,6 @@ Edits show on the storefront within seconds (the backend calls `/api/revalidate`
 
 1. Storefront live on Vercel (seed data) — done
 2. Medusa backend + Admin (products, stock, prices) — built, waiting for hosting  <- now
-3. Cart + checkout on Medusa, Xendit payments, Biteship shipping rates
-4. Payload CMS for homepage content and journal
+3. Cart + checkout on Medusa, Duitku payments, Biteship shipping rates
+4. Payload CMS for site content — built
 5. Migration from 82Cart (products, customers, order history)

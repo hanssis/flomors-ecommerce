@@ -27,6 +27,13 @@ export type Brand = {
     story: StorySlide[];
     journal: Post[];
   };
-  popup: { kicker: string; title: string; body: string; tone: string };
+  popup: { kicker: string; title: string; body: string; tone: string; image?: string; enabled?: boolean };
+  /* Optional image logo (from the CMS). Without it the wordmark text is shown. */
+  logo?: { url: string; width: number; height: number; recolor: boolean; displayHeight: number };
+  favicon?: string;
+  shareImage?: string;
   seed: { products: Product[]; collections: Collection[] };
 };
+
+/** What pages and components receive: the brand minus its seed catalogue. */
+export type Site = Omit<Brand, "seed">;

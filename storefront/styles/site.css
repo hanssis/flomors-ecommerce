@@ -104,6 +104,12 @@ ul{list-style:none;margin:0;padding:0}
 .header{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);position:relative}
 .header-l{display:flex;align-items:center;gap:var(--s-2)}
 .logo{font-size:22px;font-weight:var(--w-semi);letter-spacing:.2em;margin-right:-.2em;color:inherit}
+/* Image logo (from the CMS). Recoloured logos are a mask filled with the header colour. */
+.logo-img{display:inline-flex;align-items:center;letter-spacing:0;margin-right:0;line-height:0}
+.logo-img>span{display:block;background:currentColor;-webkit-mask:no-repeat center/contain;mask:no-repeat center/contain}
+.logo-img>img{display:block;object-fit:contain}
+.loader-mark.loader-logo span{display:block;background:var(--c-ink-strong);-webkit-mask:no-repeat center/contain;mask:no-repeat center/contain;margin:0}
+.loader-mark.loader-logo span.plain{background:no-repeat center/contain}
 .header-r{display:flex;align-items:center;gap:2px}
 .burger{display:none}
 .vnav{position:absolute;top:calc(var(--header-h) - 6px);left:var(--gutter);display:flex;flex-direction:column;gap:6px;transition:opacity var(--d-base) var(--e-out),transform var(--d-base) var(--e-out)}

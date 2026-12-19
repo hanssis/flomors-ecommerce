@@ -4,9 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Icon from "../Icon";
 import { useCart, useUI } from "../providers";
-import { brand } from "@/brands";
+import { useSite } from "@/components/site-context";
+import Logo from "./Logo";
 
 export default function Masthead() {
+  const brand = useSite();
   const path = usePathname();
   const { open } = useUI();
   const { count } = useCart();
@@ -55,7 +57,7 @@ export default function Masthead() {
       <header className="header">
         <div className="header-l">
           <button className="icon-btn burger" type="button" onClick={() => open("menu")} aria-label="Open menu"><Icon name="menu" /></button>
-          <Link className="logo" href="/">{brand.wordmark}</Link>
+          <Logo />
         </div>
         {home && (
           <nav className="vnav" aria-label="Main">

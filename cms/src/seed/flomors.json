@@ -1,0 +1,332 @@
+{
+  "id": "flomors",
+  "name": "UNITY",
+  "wordmark": "UNITY",
+  "tagline": "Considered womenswear",
+  "description": "Considered womenswear, designed in Jakarta and made in small runs.",
+  "announcements": [
+    "Free shipping on orders above Rp1.000.000",
+    "Lunar — the new collection is here",
+    "Complimentary gift wrapping this season"
+  ],
+  "nav": [
+    {
+      "label": "New",
+      "href": "/shop?sort=new"
+    },
+    {
+      "label": "Shop",
+      "href": "/shop",
+      "groups": [
+        {
+          "title": "Category",
+          "links": [
+            {
+              "label": "Tops",
+              "href": "/shop?cat=Tops"
+            },
+            {
+              "label": "Pants",
+              "href": "/shop?cat=Pants"
+            },
+            {
+              "label": "Skirts",
+              "href": "/shop?cat=Skirts"
+            },
+            {
+              "label": "Dresses",
+              "href": "/shop?cat=Dresses"
+            },
+            {
+              "label": "Matching Sets",
+              "href": "/shop?cat=Matching%20Sets"
+            }
+          ]
+        },
+        {
+          "title": "Edit",
+          "links": [
+            {
+              "label": "Best Sellers",
+              "href": "/shop?sort=featured"
+            },
+            {
+              "label": "New Arrivals",
+              "href": "/shop?sort=new"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Collection",
+      "href": "/shop",
+      "groups": [
+        {
+          "title": "Collections",
+          "links": [
+            {
+              "label": "Lunar",
+              "href": "/shop?col=lunar"
+            },
+            {
+              "label": "The Finest Hour",
+              "href": "/shop?col=the-finest-hour"
+            },
+            {
+              "label": "Étoile",
+              "href": "/shop?col=etoile"
+            },
+            {
+              "label": "Linger",
+              "href": "/shop?col=linger"
+            },
+            {
+              "label": "Here & Now",
+              "href": "/shop?col=here-now"
+            },
+            {
+              "label": "Soft Hours",
+              "href": "/shop?col=soft-hours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Party",
+      "href": "/shop?cat=Dresses"
+    },
+    {
+      "label": "Holiday Gifting",
+      "href": "/shop"
+    },
+    {
+      "label": "Sale",
+      "href": "/shop",
+      "tone": "sale"
+    }
+  ],
+  "socials": [
+    {
+      "label": "Instagram",
+      "href": "https://instagram.com",
+      "icon": "ig"
+    },
+    {
+      "label": "Pinterest",
+      "href": "https://pinterest.com",
+      "icon": "pin"
+    }
+  ],
+  "footer": [
+    {
+      "title": "Customer Care",
+      "links": [
+        {
+          "label": "Contact Us",
+          "href": "/"
+        },
+        {
+          "label": "Track Your Order",
+          "href": "/"
+        },
+        {
+          "label": "Size Guide",
+          "href": "/"
+        },
+        {
+          "label": "FAQ",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Legal & Privacy",
+      "links": [
+        {
+          "label": "Shipping Policy",
+          "href": "/"
+        },
+        {
+          "label": "Return & Exchange",
+          "href": "/"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "UNITY",
+      "links": [
+        {
+          "label": "About Us",
+          "href": "/"
+        },
+        {
+          "label": "Collections",
+          "href": "/"
+        },
+        {
+          "label": "Journal",
+          "href": "/"
+        },
+        {
+          "label": "Stores",
+          "href": "/"
+        }
+      ]
+    }
+  ],
+  "payments": [
+    "BCA",
+    "Mandiri",
+    "BNI",
+    "QRIS",
+    "GoPay",
+    "OVO",
+    "Visa",
+    "Mastercard"
+  ],
+  "freeShippingFrom": 1000000,
+  "home": {
+    "hero": [
+      {
+        "kicker": "The new collection",
+        "title": "Lunar",
+        "cta": "Shop now",
+        "href": "/shop?col=lunar",
+        "tone": "#6B5A4A",
+        "label": "Hero 1",
+        "imageUrl": "https://images.unsplash.com/photo-1762395500128-2af29da28c3c?w=2880&q=82&fm=jpg",
+        "imageMobileUrl": "https://images.unsplash.com/photo-1785354745594-c205b95004e2?w=1400&q=82&fm=jpg",
+        "alt": "Woman in a flowing ivory dress on a cream sofa"
+      },
+      {
+        "kicker": "Quiet layers",
+        "title": "Linger",
+        "cta": "Discover",
+        "href": "/shop?col=linger",
+        "tone": "#7C6A55",
+        "label": "Hero 2",
+        "imageUrl": "https://images.unsplash.com/photo-1759229874709-a8d0de083b91?w=2880&q=82&fm=jpg",
+        "imageMobileUrl": "https://images.unsplash.com/photo-1762605135012-56a59a059e60?w=1400&q=82&fm=jpg",
+        "alt": "Woman in beige loungewear by a window"
+      },
+      {
+        "kicker": "Everyday ease",
+        "title": "Here & Now",
+        "cta": "Shop the edit",
+        "href": "/shop?col=here-now",
+        "tone": "#8E8676",
+        "label": "Hero 3",
+        "imageUrl": "https://images.unsplash.com/photo-1752074210598-2faa9e582f72?w=2880&q=82&fm=jpg",
+        "imageMobileUrl": "https://images.unsplash.com/photo-1668952135120-7d997b1b3778?w=1400&q=82&fm=jpg",
+        "alt": "Woman resting in a lounge chair in a white room"
+      }
+    ],
+    "promo": {
+      "kicker": "",
+      "title": "A Gift for the Season",
+      "body": "Complimentary gift wrapping and a handwritten card on every holiday order.",
+      "cta": "Shop gifts",
+      "href": "/shop",
+      "tone": "#B49B7C",
+      "label": "Promo · product still life",
+      "imageUrl": "https://images.unsplash.com/photo-1665815844395-06f64f44b5e3?w=2880&q=82&fm=jpg",
+      "alt": "Clothing rail in a bright showroom"
+    },
+    "tiles": [
+      {
+        "kicker": "Fluid satin",
+        "title": "The Satin Edit",
+        "cta": "Shop now",
+        "href": "/shop?col=lunar",
+        "tone": "#8E8676",
+        "label": "Tile 1",
+        "imageUrl": "https://images.unsplash.com/photo-1752074210627-f892b1409f8b?w=1600&q=82&fm=jpg",
+        "alt": "Woman in linen sitting in a modern chair"
+      },
+      {
+        "kicker": "For every celebration",
+        "title": "Party Edit",
+        "cta": "Shop dresses",
+        "href": "/shop?cat=Dresses",
+        "tone": "#5C4A3F",
+        "label": "Tile 2",
+        "imageUrl": "https://images.unsplash.com/photo-1610451915828-7cc4782b3850?w=1600&q=82&fm=jpg",
+        "alt": "Woman in a black top and white trousers on a wooden chair"
+      }
+    ],
+    "story": [
+      {
+        "title": "Made with intention.",
+        "body": "Every piece starts on a cutting table in Jakarta.",
+        "cta": "Our story",
+        "href": "/",
+        "tone": "#3D3A35",
+        "label": "Story 1",
+        "imageUrl": "https://images.unsplash.com/photo-1764299315386-e55df915e783?w=2880&q=82&fm=jpg",
+        "imageMobileUrl": "https://images.unsplash.com/photo-1764299315386-e55df915e783?w=1400&q=82&fm=jpg",
+        "alt": "Woman in a hat walking down concrete stairs"
+      },
+      {
+        "title": "Made in small runs.",
+        "body": "Fewer pieces, finished by hand, meant to be worn for years.",
+        "cta": "Explore more",
+        "href": "/shop",
+        "tone": "#6B5E4F",
+        "label": "Story 2",
+        "imageUrl": "https://images.unsplash.com/photo-1593764058442-ec2c37d58f80?w=2880&q=82&fm=jpg",
+        "imageMobileUrl": "https://images.unsplash.com/photo-1593764058442-ec2c37d58f80?w=1400&q=82&fm=jpg",
+        "alt": "A coat hanging alone in a concrete studio"
+      }
+    ],
+    "journal": [
+      {
+        "date": "December 2026",
+        "title": "Dressing for the Season",
+        "excerpt": "Five ways to take a knit from dinner to holiday brunch.",
+        "href": "/",
+        "tone": "#9C8C78",
+        "label": "Journal 1",
+        "imageUrl": "https://images.unsplash.com/photo-1766056278792-d5b15656b7e8?w=1600&q=82&fm=jpg",
+        "alt": "Woman in a beige sweater and trousers"
+      },
+      {
+        "date": "November 2026",
+        "title": "Inside the Atelier",
+        "excerpt": "A morning with the team that pattern-cuts every piece.",
+        "href": "/",
+        "tone": "#6E6255",
+        "label": "Journal 2",
+        "imageUrl": "https://images.unsplash.com/photo-1629737168267-a9cc18033938?w=1600&q=82&fm=jpg",
+        "alt": "Dresses on mannequins in a sunlit studio"
+      },
+      {
+        "date": "October 2026",
+        "title": "The Satin Edit",
+        "excerpt": "How we chose this season's satin, and how to care for it.",
+        "href": "/",
+        "tone": "#C7AFA9",
+        "label": "Journal 3",
+        "imageUrl": "https://images.unsplash.com/photo-1663475986058-a4a06c5f9b8e?w=1600&q=82&fm=jpg",
+        "alt": "Woman in a satin dress beside a plant"
+      }
+    ]
+  },
+  "popup": {
+    "kicker": "Join the UNITY list",
+    "title": "10% off your first order",
+    "body": "New collections, restocks and private sales, first.",
+    "tone": "#7C6A55",
+    "imageUrl": "https://images.unsplash.com/photo-1752074212249-d1c5e28d1efb?w=1400&q=82&fm=jpg",
+    "alt": "Woman in linen on a white sofa"
+  }
+}

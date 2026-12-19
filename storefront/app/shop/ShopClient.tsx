@@ -4,13 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import ProductCard from "@/components/product/ProductCard";
 import { useUI } from "@/components/providers";
-import { brand } from "@/brands";
+import { useSite } from "@/components/site-context";
 import type { Collection, Product } from "@/lib/commerce/types";
 
 type Key = "cat" | "fam" | "col";
 const SORTS: [string, string][] = [["featured", "Featured"], ["new", "Newest"], ["low", "Price, low to high"], ["high", "Price, high to low"]];
 
 export default function ShopClient({ products, collections, initial }: { products: Product[]; collections: Collection[]; initial: { cat: string; col: string; sort: string } }) {
+  const brand = useSite();
   const { panel, open, close } = useUI();
   const [f, setF] = useState<Record<Key, Set<string>>>(() => ({ cat: new Set(initial.cat ? [initial.cat] : []), fam: new Set(), col: new Set(initial.col ? [initial.col] : []) }));
   const [sort, setSort] = useState(initial.sort);

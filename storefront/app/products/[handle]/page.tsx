@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { commerce } from "@/lib/commerce";
-import { brand } from "@/brands";
+import { getSite } from "@/lib/site";
 import PDPClient from "./PDPClient";
 
 export async function generateStaticParams() {
@@ -10,8 +10,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const { handle } = await params;
-  const p = await commerce.getProduct(handle);
-  return { title: p ? `${p.name} · ${brand.name}` : brand.name, description: p?.description };
+  const [p, site] = await Promise.all([commerce.getProduct(handle), getSite()]);
+  return { title: p ? `${p.name} · ${site.name}` : site.name, description: p?.description };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ handle: string }> }) {

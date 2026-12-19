@@ -42,8 +42,8 @@ const flomors: Brand = {
   id: "flomors",
   name: "UNITY",
   wordmark: "UNITY",
-  tagline: "Fearfully & Wonderfully Made",
-  description: "Women's fashion designed in Jakarta, made in small runs.",
+  tagline: "Considered womenswear",
+  description: "Considered womenswear, designed in Jakarta and made in small runs.",
   announcements: ["Free shipping with code FREESHIPPING", "Étoile — the new collection is here", "Earn member points on every order"],
   nav: [
     { label: "New", href: shop("?sort=new") },
@@ -59,8 +59,8 @@ const flomors: Brand = {
     { label: "Sale", href: shop(), tone: "sale" },
   ],
   socials: [
-    { label: "Instagram", href: "https://instagram.com/flomors", icon: "ig" },
-    { label: "Pinterest", href: "https://id.pinterest.com/flomorsofficial", icon: "pin" },
+    { label: "Instagram", href: "https://instagram.com", icon: "ig" },
+    { label: "Pinterest", href: "https://pinterest.com", icon: "pin" },
   ],
   footer: [
     { title: "Customer Care", links: ["Contact Us", "Track Your Order", "Size Guide", "FAQ"].map((l) => ({ label: l, href: "/" })) },
@@ -81,7 +81,7 @@ const flomors: Brand = {
       { kicker: "For every celebration", title: "Party Edit", cta: "Shop now", href: shop("?cat=Dresses"), tone: "#5C4A3F", label: "Tile 2 · lifestyle" },
     ],
     story: [
-      { title: "Fearfully & Wonderfully Made.", body: "Every piece starts on our cutting table in Jakarta.", cta: "Our story", href: "/", tone: "#3D3A35", label: "Story 1 · atelier, full width" },
+      { title: "Made with intention.", body: "Every piece starts on our cutting table in Jakarta.", cta: "Our story", href: "/", tone: "#3D3A35", label: "Story 1 · atelier, full width" },
       { title: "Made in small runs.", body: "Fewer pieces, finished by hand, meant to be worn for years.", cta: "Explore more", href: "/", tone: "#6B5E4F", label: "Story 2 · atelier, full width" },
     ],
     journal: [

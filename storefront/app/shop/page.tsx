@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { commerce } from "@/lib/commerce";
-import { brand } from "@/brands";
+import { getSite } from "@/lib/site";
 import ShopClient from "./ShopClient";
 
-export const metadata: Metadata = { title: `Shop · ${brand.name}` };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: `Shop · ${(await getSite()).name}` };
+}
 
 export default async function Shop({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;

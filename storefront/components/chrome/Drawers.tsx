@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import Icon from "../Icon";
 import Media from "../Media";
 import { useCart, useUI } from "../providers";
-import { brand } from "@/brands";
+import { useSite } from "@/components/site-context";
+import Logo from "./Logo";
 import { rp } from "@/lib/format";
 import type { Product } from "@/lib/commerce/types";
 
@@ -24,13 +25,14 @@ export function RouteWatcher() {
 }
 
 export function MenuDrawer() {
+  const brand = useSite();
   const { panel, close } = useUI();
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const on = panel === "menu";
   return (
     <aside className={`drawer left${on ? " on" : ""}`} aria-label="Menu" aria-hidden={!on}>
       <div className="drawer-head">
-        <Link className="logo" href="/" style={{ fontSize: 18 }} onClick={close}>{brand.wordmark}</Link>
+        <Logo size={18} onClick={close} />
         <button className="icon-btn" type="button" onClick={close} aria-label="Close menu"><Icon name="close" /></button>
       </div>
       <div className="drawer-body">
@@ -56,6 +58,7 @@ export function MenuDrawer() {
 }
 
 export function CartDrawer() {
+  const brand = useSite();
   const { panel, close, toast } = useUI();
   const { lines, count, subtotal, setQty, remove } = useCart();
   const on = panel === "cart";
@@ -92,6 +95,7 @@ export function CartDrawer() {
 }
 
 export function SearchPanel({ products }: { products: Product[] }) {
+  const brand = useSite();
   const { panel, close } = useUI();
   const [q, setQ] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -121,24 +125,25 @@ export function SearchPanel({ products }: { products: Product[] }) {
 }
 
 export function NewsletterModal() {
+  const brand = useSite();
   const path = usePathname();
   const { panel, open, close, toast } = useUI();
   const on = panel === "news";
   useEffect(() => {
-    if (path !== "/") return;
+    if (path !== "/" || brand.popup.enabled === false) return;
     let seen = false;
     try { seen = !!localStorage.getItem("flm_news"); } catch {}
     if (seen) return;
     const t = setTimeout(() => open("news"), 9000);
     return () => clearTimeout(t);
-  }, [path, open]);
+  }, [path, open, brand.popup.enabled]);
   const dismiss = () => { try { localStorage.setItem("flm_news", "1"); } catch {} close(); };
   return (
     <div className={`modal${on ? " on" : ""}`} aria-hidden={!on} role="dialog" aria-labelledby="newsTitle">
       <div className="modal-scrim" onClick={dismiss} />
       <div className="modal-box">
         <button className="icon-btn modal-x" type="button" onClick={dismiss} aria-label="Close"><Icon name="close" /></button>
-        <Media tone={brand.popup.tone} label="Popup · lifestyle" className="wide" />
+        <Media tone={brand.popup.tone} label="Popup · lifestyle" className="wide" src={brand.popup.image} alt="" />
         <form className="modal-copy" onSubmit={(e) => { e.preventDefault(); dismiss(); toast("Thank you. Your welcome code is on its way."); }}>
           <p className="meta">{brand.popup.kicker}</p>
           <h3 id="newsTitle">{brand.popup.title}</h3>
@@ -157,6 +162,7 @@ export function Toast() {
 }
 
 export function Loader() {
+  const brand = useSite();
   const [done, setDone] = useState(false);
   useEffect(() => {
     const t0 = performance.now();
@@ -169,7 +175,11 @@ export function Loader() {
   return (
     <div className={`loader${done ? " done" : ""}`} aria-hidden="true">
       <div>
-        <div className="loader-mark">{letters.map((c, i) => <span key={i} style={{ ["--i" as string]: i }}>{c}</span>)}</div>
+        {brand.logo ? (
+          <div className="loader-mark loader-logo"><span style={{ ["--i" as string]: 0, width: Math.round((brand.logo.width / brand.logo.height) * brand.logo.displayHeight * 2), height: brand.logo.displayHeight * 2, ...(brand.logo.recolor ? { WebkitMaskImage: `url("${brand.logo.url}")`, maskImage: `url("${brand.logo.url}")` } : { backgroundImage: `url("${brand.logo.url}")` }) }} className={brand.logo.recolor ? "masked" : "plain"} /></div>
+        ) : (
+          <div className="loader-mark">{letters.map((c, i) => <span key={i} style={{ ["--i" as string]: i }}>{c}</span>)}</div>
+        )}
         <div className="loader-bar"><i /></div>
       </div>
     </div>

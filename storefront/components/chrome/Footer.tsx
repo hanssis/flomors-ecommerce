@@ -2,9 +2,10 @@
 import Link from "next/link";
 import Icon from "../Icon";
 import { useUI } from "../providers";
-import { brand } from "@/brands";
+import { useSite } from "@/components/site-context";
 
 export default function Footer() {
+  const brand = useSite();
   const { toast } = useUI();
   return (
     <footer className="footer">

@@ -5,7 +5,7 @@ import Icon from "@/components/Icon";
 import Media from "@/components/Media";
 import Rail from "@/components/product/Rail";
 import { useCart } from "@/components/providers";
-import { brand } from "@/brands";
+import { useSite } from "@/components/site-context";
 import { rp, shade } from "@/lib/format";
 import type { Collection, Product } from "@/lib/commerce/types";
 
@@ -19,6 +19,7 @@ const phHtml = (tone: string, label: string, ink: string) => `<div class="media 
 const imgHtml = (src: string, alt: string) => `<div class="media"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div>`;
 
 export default function PDPClient({ product: p, like, pair, collection }: { product: Product; like: Product[]; pair?: Product; collection?: Collection }) {
+  const brand = useSite();
   const { add } = useCart();
   const [ci, setCi] = useState(0);
   const [size, setSize] = useState<string | null>(null);

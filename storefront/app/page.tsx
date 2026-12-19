@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand } from "@/brands";
+import { getSite } from "@/lib/site";
 import { commerce } from "@/lib/commerce";
 import Media from "@/components/Media";
 import Hero from "@/components/home/Hero";
@@ -8,8 +8,8 @@ import StoryBand from "@/components/home/StoryBand";
 import Rail from "@/components/product/Rail";
 
 export default async function Home() {
-  const [products, collections] = await Promise.all([commerce.listProducts(), commerce.listCollections()]);
-  const { hero, promo, tiles, story, journal } = brand.home;
+  const [products, collections, site] = await Promise.all([commerce.listProducts(), commerce.listCollections(), getSite()]);
+  const { hero, promo, tiles, story, journal } = site.home;
   return (
     <main data-page="home" id="main">
       <Hero slides={hero} />
