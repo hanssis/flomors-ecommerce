@@ -15,7 +15,7 @@ set -euo pipefail
 DOMAIN="${DOMAIN:-commerce.hmdigital.us}"
 EMAIL="${EMAIL:-}"
 BRANCH="${BRANCH:-medusa-backend}"
-STOREFRONTS="${STOREFRONTS:-https://flomors.hmdigital.us}"
+STOREFRONTS="${STOREFRONTS:-https://shop.hmdigital.us}"
 REVALIDATE_SECRET="${REVALIDATE_SECRET:-}"
 RAW="https://raw.githubusercontent.com/hanssis/flomors-ecommerce/$BRANCH/deploy/vps"
 
