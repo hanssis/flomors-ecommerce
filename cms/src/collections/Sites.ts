@@ -15,7 +15,16 @@ export const Sites: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
-      admin: { description: 'Matches the storefront BRAND setting (e.g. flomors). Do not change once live.' },
+      // The storefront finds its content by this key, so it is fixed after the site is created.
+      access: { update: () => false },
+      validate: (value: unknown) =>
+        typeof value === 'string' && /^[a-z0-9-]+$/.test(value)
+          ? true
+          : 'Use lowercase letters, numbers and dashes only (e.g. flomors).',
+      admin: {
+        description:
+          'Technical ID the storefront uses to find this site (e.g. flomors). Fixed after creation — to rename the shop, change Name or the brand name in Site settings.',
+      },
     },
     {
       name: 'storefrontUrl',

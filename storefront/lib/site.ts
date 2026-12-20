@@ -98,5 +98,11 @@ export const getSite = cache(async (): Promise<Site> => {
   // If the CMS is down this throws: Next keeps serving the last good page
   // instead of regenerating it with defaults.
   const [settings, home] = await Promise.all([cms(`/api/site-settings?${q}`), cms(`/api/home-page?${q}`)]);
+  // Nothing found for this site usually means a wrong or changed site key in the CMS.
+  // At runtime, throw so Next keeps the last good page instead of showing placeholders.
+  // During a build there is no last good page, so use the defaults.
+  if (!settings && !home && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error(`CMS has no content for site "${KEY}". Check the site key in the CMS (Sites).`);
+  }
   return merge(settings, home);
 });
