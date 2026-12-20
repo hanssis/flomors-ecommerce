@@ -5,10 +5,10 @@
 #
 # Usage, as root:
 #   curl -fsSL https://raw.githubusercontent.com/hanssis/flomors-ecommerce/main/deploy/vps/cms-setup.sh -o /root/cms-setup.sh
-#   DOMAIN=cms.hmdigital.us EMAIL=you@example.com bash /root/cms-setup.sh
+#   DOMAIN=cmscommerce.hmdigital.us EMAIL=you@example.com bash /root/cms-setup.sh
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-cms.hmdigital.us}"
+DOMAIN="${DOMAIN:-cmscommerce.hmdigital.us}"
 EMAIL="${EMAIL:-}"
 BRANCH="${BRANCH:-main}"
 STOREFRONTS="${STOREFRONTS:-https://shop.hmdigital.us}"

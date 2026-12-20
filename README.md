@@ -72,7 +72,7 @@ imported with `REPLACE=1 npx medusa exec ./src/scripts/import-demo-catalog.js` (
 
 - **Storefront** — Vercel, one project per brand. Root Directory `storefront`. Env: `BRAND`, `NEXT_PUBLIC_BRAND`,
   `MEDUSA_BACKEND_URL`, `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`, `REVALIDATE_SECRET`. Production branch: `main`.
-- **CMS** — same VPS, `deploy/vps/cms-setup.sh` once, then `cms-deploy` after each push. https://cms.hmdigital.us/admin
+- **CMS** — same VPS, `deploy/vps/cms-setup.sh` once, then `cms-deploy` after each push. https://cmscommerce.hmdigital.us/admin
 - **Backend** — own VPS (Ubuntu), `deploy/vps/setup.sh` once, then `medusa-deploy` after each push.
   Medusa runs as user `medusa` with its own Node 22 on 127.0.0.1:9000 behind Nginx; Postgres + Redis on localhost;
   photos in `/srv/medusa/uploads` (served by Nginx at `/static`); daily backups in `/var/backups/medusa`.
