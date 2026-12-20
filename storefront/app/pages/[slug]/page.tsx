@@ -28,8 +28,8 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main data-page="content" id="main">
-      <div className="wrap page-top pg">
-        <nav className="pg-side" aria-label="Help and information">
+      <div className="wrap page-top cp">
+        <nav className="cp-side" aria-label="Help and information">
           {groups.map((g) => (
             <div key={g.title}>
               <h2>{g.title}</h2>
@@ -39,11 +39,11 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
             </div>
           ))}
         </nav>
-        <article className="pg-main">
+        <article className="cp-main">
           <p className="crumbs"><Link href="/">Home</Link> / {page.title}</p>
-          <h1 className="pg-title">{page.title}</h1>
-          {page.intro && <p className="pg-intro">{page.intro}</p>}
-          {page.cover && <Media src={page.cover} alt={page.coverAlt ?? page.title} className="pg-cover" eager />}
+          <h1 className="cp-title">{page.title}</h1>
+          {page.intro && <p className="cp-intro">{page.intro}</p>}
+          {page.cover && <Media src={page.cover} alt={page.coverAlt ?? page.title} className="cp-cover" eager />}
           <PageBlocks blocks={page.layout} />
         </article>
       </div>

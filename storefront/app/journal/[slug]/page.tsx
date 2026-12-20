@@ -31,8 +31,8 @@ export default async function Story({ params }: { params: Promise<{ slug: string
         <header className="story-head">
           <p className="crumbs"><Link href="/">Home</Link> / <Link href="/journal">Journal</Link></p>
           <p className="meta kicker">{formatDate(post.date)}</p>
-          <h1 className="pg-title">{post.title}</h1>
-          {post.intro && <p className="pg-intro">{post.intro}</p>}
+          <h1 className="cp-title">{post.title}</h1>
+          {post.intro && <p className="cp-intro">{post.intro}</p>}
         </header>
         {post.cover && <Media src={post.cover} alt={post.coverAlt ?? post.title} className="story-cover" eager />}
         <div className="story-body"><PageBlocks blocks={post.layout} /></div>

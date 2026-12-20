@@ -52,9 +52,9 @@ function Table({ title, rows = "", note }: { title?: string; rows?: string; note
   if (!lines.length) return null;
   const [head, ...body] = lines;
   return (
-    <figure className="pg-table">
+    <figure className="cp-table">
       {title && <figcaption>{title}</figcaption>}
-      <div className="pg-table-scroll">
+      <div className="cp-table-scroll">
         <table>
           <thead><tr>{head.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
           <tbody>{body.map((r, i) => <tr key={i}>{head.map((_, j) => (j === 0 ? <th key={j} scope="row">{r[j] ?? ""}</th> : <td key={j}>{r[j] ?? ""}</td>))}</tr>)}</tbody>
@@ -67,13 +67,13 @@ function Table({ title, rows = "", note }: { title?: string; rows?: string; note
 
 export default function PageBlocks({ blocks }: { blocks: PageBlock[] }) {
   return (
-    <div className="pg-blocks">
+    <div className="cp-blocks">
       {blocks.map((b, i) => {
         const key = b.id ?? i;
         switch (b.blockType) {
           case "text": return <RichText key={key} root={b.body?.root} />;
           case "faq": return (
-            <section key={key} className="pg-faq">
+            <section key={key} className="cp-faq">
               {b.title && <h2>{b.title}</h2>}
               {(b.items ?? []).map((q, j) => (
                 <details key={q.id ?? j}>
@@ -85,7 +85,7 @@ export default function PageBlocks({ blocks }: { blocks: PageBlock[] }) {
           );
           case "table": return <Table key={key} {...b} />;
           case "contact": return (
-            <dl key={key} className="pg-contact">
+            <dl key={key} className="cp-contact">
               {(b.items ?? []).map((c, j) => (
                 <div key={c.id ?? j}>
                   <dt>{c.label}</dt>
