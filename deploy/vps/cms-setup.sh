@@ -6,6 +6,9 @@
 # Usage, as root:
 #   curl -fsSL https://raw.githubusercontent.com/hanssis/flomors-ecommerce/main/deploy/vps/cms-setup.sh -o /root/cms-setup.sh
 #   DOMAIN=cmscommerce.hmdigital.us EMAIL=you@example.com bash /root/cms-setup.sh
+#
+# SKIP_DEPLOY=1 finishes a setup whose build already succeeded (/srv/cms/current
+# exists) without building again: Nginx, SSL, backups and the first admin.
 set -euo pipefail
 
 DOMAIN="${DOMAIN:-cmscommerce.hmdigital.us}"
@@ -13,6 +16,7 @@ EMAIL="${EMAIL:-}"
 BRANCH="${BRANCH:-main}"
 STOREFRONTS="${STOREFRONTS:-https://shop.hmdigital.us}"
 SITE_KEY="${SITE_KEY:-flomors}"
+SKIP_DEPLOY="${SKIP_DEPLOY:-0}"
 RAW="https://raw.githubusercontent.com/hanssis/flomors-ecommerce/$BRANCH/deploy/vps"
 
 BASE=/srv/cms
@@ -26,8 +30,14 @@ warn() { printf "\033[33m!! %s\033[0m\n" "$*"; }
 
 [ "$(id -u)" = 0 ] || { echo "Run as root"; exit 1; }
 id medusa >/dev/null 2>&1 && [ -x "$NODE_DIR/bin/node" ] || { echo "Run deploy/vps/setup.sh (Medusa) first"; exit 1; }
+if [ "$SKIP_DEPLOY" = 1 ]; then
+  [ -e "$BASE/current" ] || { echo "SKIP_DEPLOY=1 needs a finished build ($BASE/current). Run without it."; exit 1; }
+  NEED_GB=1
+else
+  NEED_GB=5
+fi
 FREE_GB=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
-[ "$FREE_GB" -ge 5 ] || { echo "Only ${FREE_GB} GB free on /. Need at least 5 GB."; exit 1; }
+[ "$FREE_GB" -ge "$NEED_GB" ] || { echo "Only ${FREE_GB} GB free on /. Need at least ${NEED_GB} GB."; exit 1; }
 
 mkdir -p "$BASE/media"
 chown -R medusa:medusa "$BASE"
@@ -91,11 +101,18 @@ systemctl daemon-reload
 systemctl enable cms >/dev/null
 
 # ---------------------------------------------------------------- deploy
-say "Installing deploy command and building (3-6 minutes)"
 curl -fsSL "$RAW/cms-deploy.sh" -o /usr/local/bin/cms-deploy
 chmod 755 /usr/local/bin/cms-deploy
 echo "$BRANCH" > "$BASE/branch"
-BRANCH="$BRANCH" /usr/local/bin/cms-deploy
+if [ "$SKIP_DEPLOY" = 1 ]; then
+  say "Using the existing build ($(readlink "$BASE/current"))"
+  systemctl restart cms
+  for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3100/api/sites && break; sleep 2; done
+  curl -fsS -o /dev/null http://127.0.0.1:3100/api/sites || { journalctl -u cms -n 30 --no-pager; echo "The CMS does not answer on port 3100."; exit 1; }
+else
+  say "Installing deploy command and building (3-6 minutes)"
+  BRANCH="$BRANCH" /usr/local/bin/cms-deploy
+fi
 
 # ----------------------------------------------------------------- nginx
 CONF=/etc/nginx/conf.d/cms-$DOMAIN.conf
