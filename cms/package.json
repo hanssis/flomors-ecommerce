@@ -15,7 +15,10 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts"
   },
   "dependencies": {
+    "@img/sharp-wasm32": "0.35.4",
+    "@payloadcms/db-postgres": "3.97.0",
     "@payloadcms/next": "3.97.0",
+    "@payloadcms/plugin-multi-tenant": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",
     "@payloadcms/ui": "3.97.0",
     "cross-env": "^7.0.3",
@@ -25,9 +28,7 @@
     "payload": "3.97.0",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "sharp": "0.35.4",
-    "@payloadcms/db-postgres": "3.97.0",
-    "@payloadcms/plugin-multi-tenant": "3.97.0"
+    "sharp": "0.35.4"
   },
   "devDependencies": {
     "@types/node": "22.19.9",
