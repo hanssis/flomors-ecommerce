@@ -11,6 +11,8 @@ import type { NavItem, Post, Site, Slide, StorySlide, Tile } from "./brand-types
 export const CONTENT_TAG = "content";
 const CMS = (process.env.CMS_URL ?? "").replace(/\/$/, "");
 const KEY = process.env.NEXT_PUBLIC_BRAND || brand.id;
+export const CMS_URL = CMS;
+export const SITE_KEY = KEY;
 
 type Media = { url?: string | null; width?: number | null; height?: number | null; sizes?: Record<string, { url?: string | null }> } | null | number | undefined;
 type Row = Record<string, unknown>;

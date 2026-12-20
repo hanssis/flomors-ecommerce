@@ -63,7 +63,7 @@ export const HomePage: CollectionConfig = {
         },
         {
           label: 'Journal',
-          description: 'Three stories at the bottom of the homepage. Photo 1600×1200 (4:3).',
+          description: 'Shown at the bottom of the homepage only while there are no Journal stories in Pages; once there are, the three newest stories appear automatically. Photo 1600×1200 (4:3).',
           fields: [
             {
               name: 'journal',

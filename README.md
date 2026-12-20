@@ -65,6 +65,15 @@ Edits show on the storefront within seconds (the backend calls `/api/revalidate`
 The storefront reads brand identity, header, footer, homepage and popup from the CMS when `CMS_URL` is set
 (anything left empty falls back to `storefront/brands/<id>`). Saving in the CMS refreshes the storefront within seconds.
 
+**Pages** (Content → Pages) holds the footer pages and Journal stories, built from blocks (text, questions,
+tables, contact details). Pages appear at `/pages/<address>`, stories at `/journal/<address>`; the homepage shows
+the three newest stories. `/collections` lists the Medusa collections. Starter pages: `cms/src/seed/pages.ts`,
+added by the seed script (existing pages are never overwritten):
+
+```bash
+sudo -u medusa -H env PATH=/opt/node22/bin:/usr/bin:/bin bash -c 'set -a; . /srv/cms/cms.env; set +a; cd /srv/cms/current && npx payload run src/seed/index.ts'
+```
+
 Products, prices, stock and product photos stay in Medusa. Demo catalogue: `backend/src/brands/demo-catalog.json`,
 imported with `REPLACE=1 npx medusa exec ./src/scripts/import-demo-catalog.js` (run on the server; it downloads the photos).
 

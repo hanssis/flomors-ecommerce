@@ -70,6 +70,7 @@ export interface Config {
     sites: Site;
     'site-settings': SiteSetting;
     'home-page': HomePage;
+    pages: Page;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -82,6 +83,7 @@ export interface Config {
     sites: SitesSelect<false> | SitesSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -134,7 +136,7 @@ export interface Site {
    */
   name: string;
   /**
-   * Matches the storefront BRAND setting (e.g. flomors). Do not change once live.
+   * Technical ID the storefront uses to find this site (e.g. flomors). Fixed after creation — to rename the shop, change Name or the brand name in Site settings.
    */
   key: string;
   /**
@@ -428,6 +430,112 @@ export interface HomePage {
   createdAt: string;
 }
 /**
+ * Pages appear at /pages/<address>; Journal stories at /journal/<address>.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  tenant?: (number | null) | Site;
+  title: string;
+  /**
+   * Part of the link, e.g. shipping → /pages/shipping
+   */
+  slug: string;
+  kind: 'page' | 'journal';
+  /**
+   * One or two sentences under the title. Also used as the Journal card text and for search engines.
+   */
+  intro?: string | null;
+  /**
+   * Journal: 1500×1125 (4:3). Pages: optional wide photo 2880×1260.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Journal stories are listed newest first.
+   */
+  date?: string | null;
+  layout?:
+    | (
+        | {
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            /**
+             * Optional group heading, e.g. Orders & Payment
+             */
+            title?: string | null;
+            items?:
+              | {
+                  question: string;
+                  answer: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            title?: string | null;
+            /**
+             * One row per line, cells separated by | . The first line is the header. e.g.  Size | Bust | Waist
+             */
+            rows: string;
+            /**
+             * Small print under the table, e.g. Measurements in cm.
+             */
+            note?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'table';
+          }
+        | {
+            items?:
+              | {
+                  /**
+                   * e.g. WhatsApp
+                   */
+                  label: string;
+                  /**
+                   * e.g. +62 812 0000 0000
+                   */
+                  value: string;
+                  /**
+                   * A page on the store, e.g. /shop?col=etoile, or a full https:// address.
+                   */
+                  href?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contact';
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -496,6 +604,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'home-page';
         value: number | HomePage;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null)
     | ({
         relationTo: 'media';
@@ -708,6 +820,69 @@ export interface HomePageSelect<T extends boolean = true> {
         tone?: T;
         label?: T;
         id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  tenant?: T;
+  title?: T;
+  slug?: T;
+  kind?: T;
+  intro?: T;
+  cover?: T;
+  date?: T;
+  layout?:
+    | T
+    | {
+        text?:
+          | T
+          | {
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    question?: T;
+                    answer?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        table?:
+          | T
+          | {
+              title?: T;
+              rows?: T;
+              note?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contact?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

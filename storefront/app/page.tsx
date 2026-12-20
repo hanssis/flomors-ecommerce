@@ -6,10 +6,15 @@ import Hero from "@/components/home/Hero";
 import CollectionTabs from "@/components/home/CollectionTabs";
 import StoryBand from "@/components/home/StoryBand";
 import Rail from "@/components/product/Rail";
+import { formatDate, listPages } from "@/lib/pages";
 
 export default async function Home() {
-  const [products, collections, site] = await Promise.all([commerce.listProducts(), commerce.listCollections(), getSite()]);
-  const { hero, promo, tiles, story, journal } = site.home;
+  const [products, collections, site, stories] = await Promise.all([commerce.listProducts(), commerce.listCollections(), getSite(), listPages("journal")]);
+  const { hero, promo, tiles, story } = site.home;
+  // The three newest Journal stories; the homepage's own Journal cards only until there are stories.
+  const journal = stories.length
+    ? stories.slice(0, 3).map((p) => ({ href: `/journal/${p.slug}`, title: p.title, excerpt: p.intro ?? "", date: formatDate(p.date), image: p.coverCard, tone: "#9C8C78", label: p.title }))
+    : site.home.journal;
   return (
     <main data-page="home" id="main">
       <Hero slides={hero} />
@@ -48,7 +53,7 @@ export default async function Home() {
       <section className="section wrap"><StoryBand slides={story} /></section>
 
       <section className="section wrap">
-        <div className="sec-head" data-reveal><h2 className="h2">Ongoing Stories</h2><Link className="text-btn" href="/">Journal</Link></div>
+        <div className="sec-head" data-reveal><h2 className="h2">Ongoing Stories</h2><Link className="text-btn" href="/journal">Journal</Link></div>
         <div className="journal">
           {journal.map((j, i) => (
             <article key={j.title} className="post" data-reveal style={{ ["--d" as string]: i * 120 }}>

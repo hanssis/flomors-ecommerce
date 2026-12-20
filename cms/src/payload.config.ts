@@ -9,6 +9,7 @@ import { sharp } from './sharp'
 import { isSuperAdmin } from './access'
 import { HomePage } from './collections/HomePage'
 import { Media } from './collections/Media'
+import { Pages } from './collections/Pages'
 import { Sites } from './collections/Sites'
 import { SiteSettings } from './collections/SiteSettings'
 import { Users } from './collections/Users'
@@ -26,7 +27,7 @@ export default buildConfig({
     avatar: 'default',
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Sites, SiteSettings, HomePage, Media, Users],
+  collections: [Sites, SiteSettings, HomePage, Pages, Media, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -43,6 +44,7 @@ export default buildConfig({
       collections: {
         'site-settings': { isGlobal: true, useTenantAccess: false },
         'home-page': { isGlobal: true, useTenantAccess: false },
+        pages: { useTenantAccess: false },
         media: { useTenantAccess: false },
       },
       userHasAccessToAllTenants: (user) => isSuperAdmin(user as never),

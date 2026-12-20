@@ -125,19 +125,19 @@
       "links": [
         {
           "label": "Contact Us",
-          "href": "/"
+          "href": "/pages/contact"
         },
         {
           "label": "Track Your Order",
-          "href": "/"
+          "href": "/pages/track-order"
         },
         {
           "label": "Size Guide",
-          "href": "/"
+          "href": "/pages/size-guide"
         },
         {
           "label": "FAQ",
-          "href": "/"
+          "href": "/pages/faq"
         }
       ]
     },
@@ -146,19 +146,19 @@
       "links": [
         {
           "label": "Shipping Policy",
-          "href": "/"
+          "href": "/pages/shipping"
         },
         {
           "label": "Return & Exchange",
-          "href": "/"
+          "href": "/pages/returns"
         },
         {
           "label": "Privacy Policy",
-          "href": "/"
+          "href": "/pages/privacy"
         },
         {
           "label": "Terms of Service",
-          "href": "/"
+          "href": "/pages/terms"
         }
       ]
     },
@@ -167,19 +167,19 @@
       "links": [
         {
           "label": "About Us",
-          "href": "/"
+          "href": "/pages/about"
         },
         {
           "label": "Collections",
-          "href": "/"
+          "href": "/collections"
         },
         {
           "label": "Journal",
-          "href": "/"
+          "href": "/journal"
         },
         {
           "label": "Stores",
-          "href": "/"
+          "href": "/pages/stores"
         }
       ]
     }
@@ -269,7 +269,7 @@
         "title": "Made with intention.",
         "body": "Every piece starts on a cutting table in Jakarta.",
         "cta": "Our story",
-        "href": "/",
+        "href": "/pages/about",
         "tone": "#3D3A35",
         "label": "Story 1",
         "imageUrl": "https://images.unsplash.com/photo-1764299315386-e55df915e783?w=2880&q=82&fm=jpg",
@@ -293,7 +293,7 @@
         "date": "December 2026",
         "title": "Dressing for the Season",
         "excerpt": "Five ways to take a knit from dinner to holiday brunch.",
-        "href": "/",
+        "href": "/journal/dressing-for-the-season",
         "tone": "#9C8C78",
         "label": "Journal 1",
         "imageUrl": "https://images.unsplash.com/photo-1766056278792-d5b15656b7e8?w=1600&q=82&fm=jpg",
@@ -303,7 +303,7 @@
         "date": "November 2026",
         "title": "Inside the Atelier",
         "excerpt": "A morning with the team that pattern-cuts every piece.",
-        "href": "/",
+        "href": "/journal/inside-the-atelier",
         "tone": "#6E6255",
         "label": "Journal 2",
         "imageUrl": "https://images.unsplash.com/photo-1629737168267-a9cc18033938?w=1600&q=82&fm=jpg",
@@ -313,7 +313,7 @@
         "date": "October 2026",
         "title": "The Satin Edit",
         "excerpt": "How we chose this season's satin, and how to care for it.",
-        "href": "/",
+        "href": "/journal/the-satin-edit",
         "tone": "#C7AFA9",
         "label": "Journal 3",
         "imageUrl": "https://images.unsplash.com/photo-1663475986058-a4a06c5f9b8e?w=1600&q=82&fm=jpg",

@@ -9,6 +9,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import flomors from './flomors.json' with { type: 'json' }
+import { footerHrefs, md, pages } from './pages'
 
 type Link = { label: string; href: string }
 type Seed = typeof flomors
@@ -50,6 +51,12 @@ async function media(url: string | undefined, alt: string) {
   if (!url) return undefined
   if (mediaCache.has(url)) return mediaCache.get(url)
   const src = process.env.SEED_IMAGE_PROXY ? url.replace('https://images.unsplash.com', process.env.SEED_IMAGE_PROXY) : url
+  const filename = `${new URL(url).pathname.split('/').pop() || 'image'}.jpg`
+  const existing = await payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1, depth: 0 })
+  if (existing.docs[0]) {
+    mediaCache.set(url, existing.docs[0].id)
+    return existing.docs[0].id
+  }
   try {
     const res = await fetch(src)
     if (!res.ok) throw new Error(String(res.status))
@@ -128,6 +135,59 @@ if (!hasHome.totalDocs) {
     } as never,
   })
   payload.logger.info('Seeded homepage')
+}
+
+/* Pages and Journal stories: each one is created only if its address is free on this site. */
+let createdPages = 0
+for (const p of pages) {
+  const exists = await payload.count({ collection: 'pages', where: { and: [{ slug: { equals: p.slug } }, { tenant: { equals: site.id } }] } })
+  if (exists.totalDocs) continue
+  const cover = await media(p.coverUrl, p.coverAlt || p.title)
+  await payload.create({
+    collection: 'pages',
+    data: {
+      tenant: site.id,
+      title: p.title,
+      slug: p.slug,
+      kind: p.kind,
+      intro: p.intro,
+      date: p.date,
+      ...(cover ? { cover } : {}),
+      layout: p.layout.map((b) => (b.blockType === 'text' ? { ...b, body: md(b.body) } : b)),
+    } as never,
+  })
+  createdPages++
+}
+if (createdPages) payload.logger.info(`Seeded ${createdPages} page(s)`)
+
+/* Sites seeded before the pages existed: point footer links and the story button
+   that still lead to the homepage ("/") at their pages. Edited links are left alone. */
+const settings = (await payload.find({ collection: 'site-settings', where: { tenant: { equals: site.id } }, limit: 1, depth: 0 })).docs[0] as
+  | { id: number | string; footer?: { links?: { label?: string; href?: string | null }[] }[] }
+  | undefined
+if (settings?.footer?.some((c) => c.links?.some((l) => (!l.href || l.href === '/') && l.label && footerHrefs[l.label]))) {
+  await payload.update({
+    collection: 'site-settings',
+    id: settings.id,
+    data: {
+      footer: settings.footer.map((c) => ({
+        ...c,
+        links: (c.links ?? []).map((l) => ((!l.href || l.href === '/') && l.label && footerHrefs[l.label] ? { ...l, href: footerHrefs[l.label] } : l)),
+      })),
+    } as never,
+  })
+  payload.logger.info('Linked footer to pages')
+}
+const home = (await payload.find({ collection: 'home-page', where: { tenant: { equals: site.id } }, limit: 1, depth: 0 })).docs[0] as
+  | { id: number | string; story?: { href?: string | null }[] }
+  | undefined
+if (home?.story?.some((s) => !s.href || s.href === '/')) {
+  await payload.update({
+    collection: 'home-page',
+    id: home.id,
+    data: { story: home.story.map((s) => (!s.href || s.href === '/' ? { ...s, href: '/pages/about' } : s)) } as never,
+  })
+  payload.logger.info('Linked story to About')
 }
 
 payload.logger.info(`Site "${siteKey}" ready (id ${site.id}).`)

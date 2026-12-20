@@ -132,7 +132,7 @@ export default function PDPClient({ product: p, like, pair, collection }: { prod
                   <thead><tr><th></th>{p.sizes.map((s) => <th key={s}>{s}</th>)}</tr></thead>
                   <tbody>{(p.sizeChart || [{ label: "Bust", values: {} }, { label: "Length", values: {} }]).map((r) => <tr key={r.label}><td>{r.label}</td>{p.sizes.map((s) => <td key={s}>{r.values[s] ?? "–"}</td>)}</tr>)}</tbody>
                 </table></div>
-                <p className="meta" style={{ marginTop: 8 }}>Measured by hand; allow 1–2 cm difference.</p>
+                <p className="meta" style={{ marginTop: 8 }}>Measured by hand; allow 1–2 cm difference. <Link className="link-u" href="/pages/size-guide">Full size guide</Link></p>
                 <p style={{ marginTop: 16 }}>{p.care || "Hand wash cold · Do not bleach · Hang dry · Low-heat iron"}</p>
               </>
             )}
