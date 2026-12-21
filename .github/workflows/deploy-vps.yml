@@ -71,6 +71,10 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # Host keys are public; show both fingerprints so a mismatch is easy to spot.
+          saved=$(ssh-keygen -lf ~/.ssh/known_hosts 2>&1 | head -1)
+          seen=$(ssh-keyscan -T 15 -t ed25519 119.235.250.84 2>/dev/null | ssh-keygen -lf - 2>&1 | head -1)
+          echo "::notice title=host key::saved: ${saved:-<empty>} / server: ${seen:-<no answer>} / secret lines: $(printf '%s\n' "$KNOWN_HOSTS" | grep -c .)"
           for j in $JOBS; do
             case "$j" in status|cms|medusa|cms-seed) ;; *) echo "::error::Unknown job: $j"; exit 1 ;; esac
             echo "::group::$j"
