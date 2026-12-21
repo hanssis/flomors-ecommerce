@@ -73,7 +73,7 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           # Host keys are public; show both so a mismatch is easy to spot.
           echo "::notice title=secret known_hosts::lines=$(printf '%s\n' "$KNOWN_HOSTS" | grep -c .) first-word=$(printf '%s' "$KNOWN_HOSTS" | head -1 | awk '{print $1, $2}')"
-          echo "::notice title=server host key::$(ssh-keyscan -T 15 -t ed25519 119.235.250.84 2>/dev/null | head -1)"
+          echo "::notice title=server host key::$(ssh-keyscan -T 15 -t ed25519 119.235.250.84 2>/dev/null | grep -v '^#' | head -1)"
           for j in $JOBS; do
             case "$j" in status|cms|medusa|cms-seed) ;; *) echo "::error::Unknown job: $j"; exit 1 ;; esac
             echo "::group::$j"
