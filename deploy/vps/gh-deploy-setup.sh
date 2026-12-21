@@ -34,7 +34,7 @@ cat <<MSG
      > New repository secret:  Name VPS_SSH_KEY,  Secret: paste
 
   2. ssh root@$IP cat /root/gh-known-host | pbcopy
-     New repository secret:  Name VPS_KNOWN_HOSTS,  Secret: paste
+     New repository secret:  Name (not needed any more: the host key is in the workflow)
 
   3. Back on this server, remove the copy of the key:
      shred -u $KEY /root/gh-known-host

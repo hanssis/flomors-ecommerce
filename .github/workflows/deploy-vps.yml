@@ -64,16 +64,15 @@ jobs:
         if: steps.plan.outputs.jobs != ''
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          # The server's public host key (not a secret). If the server is rebuilt, update it:
+          #   ssh root@119.235.250.84 "awk '{print \"119.235.250.84\", \$1, \$2}' /etc/ssh/ssh_host_ed25519_key.pub"
+          KNOWN_HOSTS: "119.235.250.84 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9tlbCbB3JdRvnLwlmIylcdzgz6QQ2QZXH/ktYxDNoy"
           JOBS: ${{ steps.plan.outputs.jobs }}
         run: |
           [ -n "$SSH_KEY" ] || { echo "::error::Secret VPS_SSH_KEY is not set"; exit 1; }
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          # Host keys are public; show both so a mismatch is easy to spot.
-          echo "::notice title=secret known_hosts::lines=$(printf '%s\n' "$KNOWN_HOSTS" | grep -c .) first-word=$(printf '%s' "$KNOWN_HOSTS" | head -1 | awk '{print $1, $2}')"
-          echo "::notice title=server host key::$(ssh-keyscan -T 15 -t ed25519 119.235.250.84 2>/dev/null | grep -v '^#' | head -1)"
           for j in $JOBS; do
             case "$j" in status|cms|medusa|cms-seed) ;; *) echo "::error::Unknown job: $j"; exit 1 ;; esac
             echo "::group::$j"
