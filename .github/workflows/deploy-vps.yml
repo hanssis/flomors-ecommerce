@@ -1,0 +1,82 @@
+# Deploys the Medusa backend and the Payload CMS to the VPS.
+# - push to main touching backend/ → medusa-deploy; touching cms/ → cms-deploy
+# - push changing deploy/ops.txt → runs the jobs listed there (status, cms, medusa, cms-seed)
+# - or run it by hand: Actions → Deploy to VPS → Run workflow
+# The SSH key can only run deploy/vps/gh-deploy-dispatch.sh on the server (see gh-deploy-setup.sh).
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "cms/**", "deploy/ops.txt"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: What to run on the server
+        type: choice
+        options: [status, cms, medusa, cms-seed]
+        default: status
+
+concurrency:
+  group: vps-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decide what to run
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_JOB: ${{ inputs.job }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ]; then
+            jobs="$INPUT_JOB"
+          else
+            if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              changed=$(git diff --name-only "$BEFORE" "$AFTER")
+            else
+              changed=$(git diff --name-only HEAD~1 HEAD)
+            fi
+            jobs=""
+            echo "$changed" | grep -q '^backend/' && jobs="$jobs medusa"
+            echo "$changed" | grep -q '^cms/' && jobs="$jobs cms"
+            if echo "$changed" | grep -qx 'deploy/ops.txt'; then
+              jobs="$jobs $(grep -v '^#' deploy/ops.txt | tr -s ' \n' ' ')"
+            fi
+          fi
+          jobs=$(echo $jobs)
+          echo "Jobs: ${jobs:-none}"
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+
+      - name: Run on the VPS
+        if: steps.plan.outputs.jobs != ''
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          JOBS: ${{ steps.plan.outputs.jobs }}
+        run: |
+          [ -n "$SSH_KEY" ] || { echo "::error::Secret VPS_SSH_KEY is not set"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          for j in $JOBS; do
+            case "$j" in status|cms|medusa|cms-seed) ;; *) echo "::error::Unknown job: $j"; exit 1 ;; esac
+            echo "::group::$j"
+            if out=$(ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 root@119.235.250.84 "$j" 2>&1); then ok=1; else ok=0; fi
+            echo "$out"
+            echo "::endgroup::"
+            msg=$(echo "$out" | tail -n 6 | tr '\n' ' ' | sed 's/%/%25/g')
+            if [ "$ok" = 1 ]; then echo "::notice title=$j::$msg"; else echo "::error title=$j::$msg"; exit 1; fi
+          done
